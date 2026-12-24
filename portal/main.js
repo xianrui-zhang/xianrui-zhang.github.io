@@ -179,6 +179,10 @@ function render() {
       node.querySelector(".card-desc").textContent = game.desc;
       node.querySelector(".meta-line").textContent = game.meta;
 
+      // 按状态只显示对应按钮
+      node.querySelector(".play-btn").style.display = isReady ? "" : "none";
+      node.querySelector(".soon-btn").style.display = isReady ? "none" : "";
+
       // 可点击进入 / 禁用态
       if (isReady) {
         node.setAttribute("role", "link");
