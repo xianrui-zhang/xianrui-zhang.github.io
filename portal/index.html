@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="游戏中心：集中展示与导航所有小游戏，支持搜索、筛选与响应式布局。" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/games/pvz-web/icons/icon-32.png" />
+    <title>游戏中心 · Games Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker">GAMES HUB</p>
+        <h1 class="hero-title">游戏中心</h1>
+        <p class="hero-sub">集中展示与导航所有小游戏，点击卡片即可开始游玩</p>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+            <input id="search" type="search" placeholder="搜索游戏名称或关键词…" autocomplete="off" />
+          </div>
+          <div class="chips" id="status-filter" role="tablist" aria-label="按状态筛选">
+            <button class="chip is-active" data-status="all" role="tab" aria-selected="true">全部</button>
+            <button class="chip" data-status="ready" role="tab" aria-selected="false">可游玩</button>
+            <button class="chip" data-status="soon" role="tab" aria-selected="false">即将上线</button>
+          </div>
+          <div class="chips" id="category-filter" role="tablist" aria-label="按类型筛选"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <p id="empty-tip" class="empty-tip" hidden>没有找到匹配的游戏，换个关键词试试吧。</p>
+      <section id="grid" class="grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-col footer-about">
+          <h3>关于本站</h3>
+          <p>一个面向家庭的游戏合集门户，所有游戏均在浏览器本地运行，无需安装。点击卡片进入对应游戏，返回键可回到本页。</p>
+        </div>
+        <div class="footer-col footer-log">
+          <h3>更新日志</h3>
+          <ul id="changelog"></ul>
+        </div>
+      </div>
+      <p class="footer-meta">© 2026 Games Hub · 用心打造的家庭游戏角落</p>
+    </footer>
+
+    <template id="card-tpl">
+      <article class="card">
+        <div class="cover">
+          <img class="cover-img" alt="" loading="lazy" />
+          <div class="cover-fallback" aria-hidden="true"><span class="cover-emoji"></span></div>
+          <span class="badge status-badge"></span>
+          <span class="badge cat-badge"></span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title"></h2>
+          <p class="card-desc"></p>
+          <div class="card-foot">
+            <span class="meta-line"></span>
+            <span class="action">
+              <span class="play-btn">开始游戏
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              <span class="soon-btn">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+                即将上线
+              </span>
+            </span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

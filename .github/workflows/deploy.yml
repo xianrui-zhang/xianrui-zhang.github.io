@@ -1,0 +1,67 @@
+name: Deploy Games Hub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-game]
+  # 兜底：即使未配置跨仓库通知，也每天同步一次各游戏仓库的最新版本
+  schedule:
+    - cron: '0 4 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pvz-web/pnpm-lock.yaml
+
+      # 拉取各独立游戏仓库以及 pvz-web 的 link 依赖（新增游戏在此追加）
+      - name: Checkout games
+        run: |
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/pvz-web.git" pvz-web
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/edu-bank.git" edu-bank
+
+      - name: Build PVZ1
+        working-directory: pvz-web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:pvz1
+
+      - name: Assemble site
+        run: |
+          mkdir -p site/games/pvz-web
+          cp portal/index.html portal/style.css portal/main.js site/games/
+          cp -R pvz-web/dist/. site/games/pvz-web/
+          printf '%s\n' '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/games/"><title>游戏中心</title><link rel="stylesheet" href="/games/style.css"></head><body style="display:grid;place-items:center;height:100vh;margin:0"><a href="/games/" style="color:#eef1fb;font:600 20px system-ui;text-decoration:none">进入游戏中心 →</a></body></html>' > site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
