@@ -30,6 +30,7 @@ jobs:
         run: |
           git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/pvz-web.git" pvz-web
           git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/edu-bank.git" edu-bank
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/nova-sunchase.git" nova-sunchase
 
       - uses: pnpm/action-setup@v4
         with:
@@ -48,9 +49,11 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p site/games/pvz-web
+          mkdir -p site/games/pvz-web site/games/nova-sunchase site/games/edu-bank/src
           cp portal/index.html portal/style.css portal/main.js site/games/
           cp -R pvz-web/dist/. site/games/pvz-web/
+          cp -R nova-sunchase/index.html nova-sunchase/style.css nova-sunchase/*.js nova-sunchase/assets site/games/nova-sunchase/
+          cp -R edu-bank/src/. site/games/edu-bank/src/
           printf '%s\n' '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/games/"><title>游戏中心</title><link rel="stylesheet" href="/games/style.css"></head><body style="display:grid;place-items:center;height:100vh;margin:0"><a href="/games/" style="color:#eef1fb;font:600 20px system-ui;text-decoration:none">进入游戏中心 →</a></body></html>' > site/index.html
 
       - uses: actions/upload-pages-artifact@v3

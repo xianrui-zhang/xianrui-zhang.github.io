@@ -18,16 +18,16 @@ const GAMES = [
     meta: "已上线 · v0.1",
   },
   {
-    id: "shooter",
-    name: "星际射手",
-    desc: "太空题材的弹幕射击游戏，多种机体与弹幕模式正在制作中。",
-    status: "soon",
+    id: "nova-sunchase",
+    name: "星穹战机",
+    desc: "答题射击游戏：驾驶战机闯关，答对题目强化火力，直接共享 edu-bank 题库、统计与错题本。",
+    status: "ready",
     category: "射击",
-    url: null,
-    cover: null,
+    url: "/games/nova-sunchase/",
+    cover: "/games/nova-sunchase/assets/pilot-0.webp",
     emoji: "🚀",
     colors: ["#1a2440", "#3a4f8a"],
-    meta: "开发中 · 预计 2027 Q1",
+    meta: "已上线 · v1.0",
   },
   {
     id: "flyer",
@@ -56,8 +56,9 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
+  { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心，共享 edu-bank 题库" },
   { tag: "NEW", text: "2026-12 植物大战僵尸 Web 正式接入游戏中心" },
-  { tag: "DEV", text: "2026-12 星际射手、云端飞行立项开发中" },
+  { tag: "DEV", text: "2026-12 云端飞行立项开发中" },
   { tag: "PLAN", text: "规划中：竞速、跑酷等更多品类陆续上线" },
 ];
 
