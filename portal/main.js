@@ -20,7 +20,7 @@ const GAMES = [
   {
     id: "nova-sunchase",
     name: "星穹战机",
-    desc: "答题射击游戏：驾驶战机闯关，答对题目强化火力，直接共享 edu-bank 题库、统计与错题本。",
+    desc: "驾驶战机闯关射击，强化火力击退敌机，在星穹战场一路突进。",
     status: "ready",
     category: "射击",
     url: "/games/nova-sunchase/",
@@ -56,7 +56,7 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
-  { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心，共享 edu-bank 题库" },
+  { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 植物大战僵尸 Web 正式接入游戏中心" },
   { tag: "DEV", text: "2026-12 云端飞行立项开发中" },
   { tag: "PLAN", text: "规划中：竞速、跑酷等更多品类陆续上线" },
