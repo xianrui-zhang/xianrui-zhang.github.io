@@ -24,6 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # 拉取各独立游戏仓库以及 pvz-web 的 link 依赖（新增游戏在此追加）
+      - name: Checkout games
+        run: |
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/pvz-web.git" pvz-web
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/edu-bank.git" edu-bank
+
       - uses: pnpm/action-setup@v4
         with:
           version: 11.0.9
@@ -32,12 +39,6 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: pvz-web/pnpm-lock.yaml
-
-      # 拉取各独立游戏仓库以及 pvz-web 的 link 依赖（新增游戏在此追加）
-      - name: Checkout games
-        run: |
-          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/pvz-web.git" pvz-web
-          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/edu-bank.git" edu-bank
 
       - name: Build PVZ1
         working-directory: pvz-web
