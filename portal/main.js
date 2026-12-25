@@ -30,6 +30,18 @@ const GAMES = [
     meta: "已上线 · v1.0",
   },
   {
+    id: "tangmao-lab",
+    name: "爪爪岛",
+    desc: "3D 海岛亲子探险，和宠物一起钓鱼闯关，按年级或难度练算术与英语。",
+    status: "ready",
+    category: "益智",
+    url: "/games/tangmao-lab/",
+    cover: "/games/tangmao-lab/paw-512.png",
+    emoji: "🐾",
+    colors: ["#123f3b", "#2b8a7e"],
+    meta: "已上线 · v0.11 · 非官方版",
+  },
+  {
     id: "flyer",
     name: "云端飞行",
     desc: "横版飞行闯关游戏，穿越浮空群岛，躲避障碍收集金币。",
@@ -56,6 +68,7 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
+  { tag: "NEW", text: "2026-12 爪爪岛正式接入游戏中心（支持按年级出题）" },
   { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 植物大战僵尸 Web 正式接入游戏中心" },
   { tag: "DEV", text: "2026-12 云端飞行立项开发中" },
