@@ -64,6 +64,7 @@ jobs:
         run: |
           npx -y pnpm@10.10.0 install --frozen-lockfile
           npx -y pnpm@10.10.0 --filter @mine-monopoly/env run build
+          cp .env.example .env
           npx -y pnpm@10.10.0 --filter @mine-monopoly/client run build:web
 
       - name: Assemble site
