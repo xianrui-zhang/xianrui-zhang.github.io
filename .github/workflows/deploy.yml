@@ -33,6 +33,7 @@ jobs:
           git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/nova-sunchase.git" nova-sunchase
           git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/Tangmao-lab.git" tangmao-lab
           git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/qimo-monopoly.git" qimo-monopoly
+          git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/mine-monopoly.git" mine-monopoly
 
       - uses: pnpm/action-setup@v4
         with:
@@ -55,15 +56,26 @@ jobs:
           npm ci
           npm run build:site
 
+      - name: Build MineMonopoly Web
+        working-directory: mine-monopoly
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+          VITE_WEB_BASE_PATH: /games/mine-monopoly/
+        run: |
+          npx -y pnpm@10.10.0 install --frozen-lockfile
+          npx -y pnpm@10.10.0 --filter @mine-monopoly/env run build
+          npx -y pnpm@10.10.0 --filter @mine-monopoly/client run build:web
+
       - name: Assemble site
         run: |
-          mkdir -p site/games/pvz-web site/games/nova-sunchase site/games/tangmao-lab site/games/edu-bank/src site/games/qimo-monopoly
+          mkdir -p site/games/pvz-web site/games/nova-sunchase site/games/tangmao-lab site/games/edu-bank/src site/games/qimo-monopoly site/games/mine-monopoly
           cp portal/index.html portal/style.css portal/main.js site/games/
           cp -R pvz-web/dist/. site/games/pvz-web/
           cp -R nova-sunchase/index.html nova-sunchase/style.css nova-sunchase/*.js nova-sunchase/assets site/games/nova-sunchase/
           cp -R tangmao-lab/play/. site/games/tangmao-lab/
           cp -R edu-bank/src/. site/games/edu-bank/src/
           cp -R qimo-monopoly/index.html qimo-monopoly/manifest.json qimo-monopoly/css qimo-monopoly/js qimo-monopoly/data qimo-monopoly/assets site/games/qimo-monopoly/
+          rsync -a --exclude='stats.html' --exclude='*.gz' --exclude='.DS_Store' mine-monopoly/apps/client/dist/frontend/ site/games/mine-monopoly/
           printf '%s\n' '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/games/"><title>游戏中心</title><link rel="stylesheet" href="/games/style.css"></head><body style="display:grid;place-items:center;height:100vh;margin:0"><a href="/games/" style="color:#eef1fb;font:600 20px system-ui;text-decoration:none">进入游戏中心 →</a></body></html>' > site/index.html
 
       - uses: actions/upload-pages-artifact@v3

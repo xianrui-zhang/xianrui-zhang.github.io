@@ -54,6 +54,18 @@ const GAMES = [
     meta: "已上线 · v1.0",
   },
   {
+    id: "mine-monopoly",
+    name: "MineMonopoly 大富翁",
+    desc: "支持自定义地图的多人在线大富翁，内置本地派对模式与可编程地图编辑器。",
+    status: "ready",
+    category: "益智",
+    url: "/games/mine-monopoly/",
+    cover: null,
+    emoji: "🎩",
+    colors: ["#1f2937", "#a16207"],
+    meta: "已上线 · v1.3.5",
+  },
+  {
     id: "flyer",
     name: "云端飞行",
     desc: "横版飞行闯关游戏，穿越浮空群岛，躲避障碍收集金币。",
@@ -80,6 +92,7 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
+  { tag: "NEW", text: "2026-12 MineMonopoly 大富翁正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 期末大富翁（我的题库版）正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 爪爪岛正式接入游戏中心（支持按年级出题）" },
   { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心" },
