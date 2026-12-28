@@ -42,6 +42,18 @@ const GAMES = [
     meta: "已上线 · v0.11 · 非官方版",
   },
   {
+    id: "qimo-monopoly",
+    name: "期末大富翁 · 我的题库版",
+    desc: "全学科期末真题大富翁：选教材或我的题库出题，掷骰子答题抢地、挑战小游戏、生成红笔批改卷。",
+    status: "ready",
+    category: "益智",
+    url: "/games/qimo-monopoly/",
+    cover: null,
+    emoji: "🎲",
+    colors: ["#1a2a44", "#b45309"],
+    meta: "已上线 · 我的题库版",
+  },
+  {
     id: "flyer",
     name: "云端飞行",
     desc: "横版飞行闯关游戏，穿越浮空群岛，躲避障碍收集金币。",
@@ -68,6 +80,7 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
+  { tag: "NEW", text: "2026-12 期末大富翁（我的题库版）正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 爪爪岛正式接入游戏中心（支持按年级出题）" },
   { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 植物大战僵尸 Web 正式接入游戏中心" },
