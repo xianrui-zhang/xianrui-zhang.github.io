@@ -42,21 +42,9 @@ const GAMES = [
     meta: "已上线 · v0.11",
   },
   {
-    id: "qimo-monopoly",
-    name: "大富翁",
-    desc: "全学科期末真题大富翁：选教材或我的题库出题，掷骰子答题抢地、挑战小游戏、生成红笔批改卷。",
-    status: "ready",
-    category: "益智",
-    url: "/games/qimo-monopoly/",
-    cover: null,
-    emoji: "🎲",
-    colors: ["#1a2a44", "#b45309"],
-    meta: "已上线 · v1.0",
-  },
-  {
     id: "mine-monopoly",
-    name: "MineMonopoly 大富翁",
-    desc: "支持自定义地图的多人在线大富翁，内置本地派对模式与可编程地图编辑器。",
+    name: "苒妞大富翁",
+    desc: "苒妞专属的大富翁：答题、股票、彩票、道具卡玩法齐全，内置本地派对模式，支持自定义地图。",
     status: "ready",
     category: "益智",
     url: "/games/mine-monopoly/",
@@ -64,18 +52,6 @@ const GAMES = [
     emoji: "🎩",
     colors: ["#1f2937", "#a16207"],
     meta: "已上线 · v1.3.5",
-  },
-  {
-    id: "flyer",
-    name: "云端飞行",
-    desc: "横版飞行闯关游戏，穿越浮空群岛，躲避障碍收集金币。",
-    status: "soon",
-    category: "飞行",
-    url: null,
-    cover: null,
-    emoji: "✈️",
-    colors: ["#123047", "#2a6f8f"],
-    meta: "策划中 · 敬请期待",
   },
   {
     id: "puzzle",
@@ -92,12 +68,10 @@ const GAMES = [
 ];
 
 const CHANGELOG = [
-  { tag: "NEW", text: "2026-12 MineMonopoly 大富翁正式接入游戏中心" },
-  { tag: "NEW", text: "2026-12 期末大富翁（我的题库版）正式接入游戏中心" },
+  { tag: "NEW", text: "2026-12 苒妞大富翁正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 爪爪岛正式接入游戏中心（支持按年级出题）" },
   { tag: "NEW", text: "2026-12 星穹战机正式接入游戏中心" },
   { tag: "NEW", text: "2026-12 植物大战僵尸 Web 正式接入游戏中心" },
-  { tag: "DEV", text: "2026-12 云端飞行立项开发中" },
   { tag: "PLAN", text: "规划中：竞速、跑酷等更多品类陆续上线" },
 ];
 
